@@ -1,0 +1,12 @@
+{
+  "name": "sprintlens",
+  "version": "1.0.2",
+  "private": true,
+  "scripts": { "check": "tsc --noEmit", "test": "jest --runInBand" },
+  "dependencies": { "@forge/api": "^8.6.1" },
+  "devDependencies": {
+    "typescript": "~5.9.3", "jest": "^29.7.0",
+    "@types/jest": "^29.5.14", "ts-jest": "^29.4.5"
+  },
+  "jest": { "preset": "ts-jest", "testEnvironment": "node", "restoreMocks": true }
+}
