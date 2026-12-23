@@ -2,7 +2,7 @@
 
 **DEMO-1 is overdue. Is it blocked, or is it blocking someone else?**
 
-SprintLens traces a delivery bottleneck to the Jira issue, link, or status change behind it. Its three read-only Forge Rovo MCP tools use the caller's permissions.
+SprintLens traces a delivery bottleneck to the Jira issue, link, or status change behind it. Its three read-only Forge Rovo MCP tools run in the app context.
 
 | Tool | What it answers |
 | --- | --- |
@@ -30,7 +30,7 @@ Choose Jira and your development site, authorize access, then select the three t
 
 ## Manifest checks
 
-One [`rovo:mcp` server](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-mcp/) exposes exactly three [GET actions](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-action/). The only scope is `read:jira-work`. All requests use `api.asUser().requestJira` with fixed field lists. SprintLens never creates, modifies, or deletes Jira data. It uses no Forge Storage, persistent cache, or cross-user cache.
+One [`rovo:mcp` server](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-mcp/) exposes exactly three [GET actions](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-action/). The only scope is `read:jira-work`. All requests use `api.asApp().requestJira` with fixed field lists. SprintLens never creates, modifies, or deletes Jira data. It uses no Forge Storage, persistent cache, or cross-user cache.
 
 | Jira REST v3 request | Purpose |
 | --- | --- |
