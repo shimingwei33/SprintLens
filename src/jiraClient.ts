@@ -31,7 +31,7 @@ export class Jira {
     })
     const send=async()=>{
       this.calls++
-      const r=await api.asUser().requestJira(path,{method:'GET',signal:controller.signal})
+      const r=await api.asApp().requestJira(path,{method:'GET',signal:controller.signal})
       return {status:r.status,body:r.ok?await r.json() as unknown:undefined,
         after:r.headers?.get('Retry-After')}
     }
