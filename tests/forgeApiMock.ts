@@ -11,4 +11,4 @@ export function route(parts:TemplateStringsArray,...values:(string|number)[]){
   if(actual.value!==expected) throw Error('Route encoding mismatch')
   return actual
 }
-export default {asUser:()=>({requestJira:mockGet})}
+export default {asApp:()=>({requestJira:mockGet})}
